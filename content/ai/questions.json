@@ -1,0 +1,822 @@
+[
+  {
+    "title": "LLM application basics",
+    "items": [
+      {
+        "id": "ai-001",
+        "text": "What is a token, and why do LLM APIs bill and limit by tokens instead of words or characters?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-002",
+        "text": "What does a context window limit, and what happens when the prompt plus the expected output do not fit?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-003",
+        "text": "What do temperature and top-p control, and what values would you use for data extraction versus brainstorming?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-004",
+        "text": "Walk through one chat request, from the user pressing Enter to the streamed answer on screen.",
+        "level": "junior"
+      },
+      {
+        "id": "ai-005",
+        "text": "How do you estimate the monthly cost of an LLM feature before launch?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-006",
+        "text": "What are time to first token (TTFT) and tokens per second, and which one does a chat user feel?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-007",
+        "text": "Why can an LLM return different answers to the same prompt even at temperature 0?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-008",
+        "text": "Why are output tokens slower and more expensive than input tokens?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-009",
+        "text": "When would you choose a small model over a frontier model for a feature?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-010",
+        "text": "How do you design an LLM application so you can switch model providers without a rewrite?",
+        "level": "senior"
+      }
+    ]
+  },
+  {
+    "title": "Prompt design",
+    "items": [
+      {
+        "id": "ai-011",
+        "text": "What are the parts of a good prompt?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-012",
+        "text": "What is the difference between the system message and the user message, and what belongs in each?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-013",
+        "text": "What is few-shot prompting, and when do examples hurt more than they help?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-014",
+        "text": "How do you make a prompt give consistent output across thousands of different inputs?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-015",
+        "text": "What is chain-of-thought prompting, and when should you not ask the model to show its reasoning?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-016",
+        "text": "How do you manage prompts as code: templates, versions and reviews?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-017",
+        "text": "How do you put a long document into a prompt so the model actually uses the right part of it?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-018",
+        "text": "A small rewording of a prompt changed accuracy by 8 points. What does that tell you, and what do you do next?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-019",
+        "text": "How do reasoning models change the way you write prompts compared with standard chat models?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-020",
+        "text": "How would you design the prompt for a task with many business rules, such as an insurance claims assistant?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-021",
+        "text": "When should one big prompt be split into a chain of smaller calls?",
+        "level": "senior"
+      }
+    ]
+  },
+  {
+    "title": "Structured output and tool calling",
+    "items": [
+      {
+        "id": "ai-022",
+        "text": "How do you get reliable JSON out of an LLM?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-023",
+        "text": "How does function (tool) calling work in an LLM application, and how do you validate the calls the model returns?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-024",
+        "text": "What is constrained decoding (structured outputs), and how does it guarantee valid JSON?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-025",
+        "text": "The JSON is valid but the values inside are wrong. How do you catch and handle that?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-026",
+        "text": "How do you design a JSON schema for extraction so the model makes fewer mistakes?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-027",
+        "text": "Does forcing a strict output format lower answer quality? How would you check?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-028",
+        "text": "How do you handle a reply that is cut off by the token limit in the middle of a JSON object?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-029",
+        "text": "How do you change an output schema when other services depend on it?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-030",
+        "text": "Design a pipeline that turns 50,000 invoice PDFs a day into database rows using an LLM.",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Embeddings and vector search",
+    "items": [
+      {
+        "id": "ai-031",
+        "text": "What is an embedding, and why do similar sentences get similar vectors?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-032",
+        "text": "Cosine similarity, dot product or Euclidean distance: which do you use with embeddings, and does it matter?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-033",
+        "text": "What is a vector database, and do you always need one?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-034",
+        "text": "Should queries and documents be embedded the same way?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-035",
+        "text": "How does HNSW approximate nearest neighbor search trade accuracy for speed?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-036",
+        "text": "What is recall@k for a vector index, and how do you measure it?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-037",
+        "text": "How do you choose an embedding model for your domain?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-038",
+        "text": "What happens if you change the embedding model after you have indexed millions of documents?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-039",
+        "text": "How do metadata filters interact with vector search, and what is the pre-filter versus post-filter problem?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-040",
+        "text": "How much memory does a vector index of 100 million 1,024-dimension embeddings need, and how do you shrink it?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-041",
+        "text": "When do you choose pgvector over a dedicated vector database?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-042",
+        "text": "How do you keep a vector index fresh when source documents change every minute?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Chunking and ingestion",
+    "items": [
+      {
+        "id": "ai-043",
+        "text": "Why do we split documents into chunks before embedding them?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-044",
+        "text": "What chunking strategies exist, and how do you choose one?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-045",
+        "text": "How do you choose chunk size and overlap, and how would you measure the effect?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-046",
+        "text": "How do you handle tables, PDFs and scanned documents during ingestion?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-047",
+        "text": "What is contextual chunking (adding document context to each chunk), and when does it help?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-048",
+        "text": "What is parent-child (small-to-big) retrieval, and why use it?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-049",
+        "text": "How do you remove near-duplicate documents before indexing?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-050",
+        "text": "How do you make sure a deleted or restricted document never appears in an answer?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-051",
+        "text": "How do you enforce access control (ACLs) in a RAG system for a company with many teams?",
+        "level": "staff"
+      },
+      {
+        "id": "ai-052",
+        "text": "Design the ingestion pipeline for a RAG system over 10 million Confluence and Google Drive pages.",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Retrieval",
+    "items": [
+      {
+        "id": "ai-053",
+        "text": "What is RAG, and what problem does it solve compared with asking the model directly?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-054",
+        "text": "What is keyword search (BM25), and why does it still matter next to vector search?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-055",
+        "text": "What is hybrid search, and how do you merge keyword and vector results with Reciprocal Rank Fusion?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-056",
+        "text": "What is a reranker (cross-encoder), and why is it more accurate than the first-stage retriever?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-057",
+        "text": "In retrieve-then-rerank, how many candidates do you retrieve, and how many do you pass to the LLM?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-058",
+        "text": "What is query rewriting, and when does HyDE help?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-059",
+        "text": "How do you answer multi-hop questions that need facts from two different documents?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-060",
+        "text": "How do you route a query to the right index or tool?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-061",
+        "text": "Users ask \"list all X\" questions and RAG returns only five items. Why, and what do you do?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-062",
+        "text": "A RAG answer is wrong. How do you tell whether retrieval or generation is at fault?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-063",
+        "text": "How would you cut RAG latency from 4 seconds to under 1.5 seconds?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-064",
+        "text": "How should a RAG system handle questions that the documents cannot answer?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-065",
+        "text": "When is a knowledge graph (GraphRAG) worth adding to a RAG system?",
+        "level": "staff"
+      },
+      {
+        "id": "ai-066",
+        "text": "Design a RAG system for customer support over 2 million help articles in 12 languages.",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Context management",
+    "items": [
+      {
+        "id": "ai-067",
+        "text": "What is the \"lost in the middle\" problem?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-068",
+        "text": "If a model accepts 1 million tokens, do you still need retrieval?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-069",
+        "text": "Recall@20 is higher than recall@5, but answers got worse when you sent 20 chunks. Why, and what do you do?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-070",
+        "text": "In what order should you place retrieved chunks inside the prompt?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-071",
+        "text": "What is context compression, and what are its risks?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-072",
+        "text": "How do you manage conversation history in a long chat so cost and quality stay under control?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-073",
+        "text": "What is context rot, and how would you measure it for your application?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-074",
+        "text": "How do you set a token budget for a prompt that carries system rules, history, retrieved documents and tool definitions?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Fine-tuning, RAG and model choice",
+    "items": [
+      {
+        "id": "ai-075",
+        "text": "Fine-tuning, RAG or better prompting: how do you decide?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-076",
+        "text": "Can fine-tuning teach a model new facts?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-077",
+        "text": "What is LoRA, and why is it the default way to fine-tune?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-078",
+        "text": "How much data do you need to fine-tune for a format or style task, and how do you build it?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-079",
+        "text": "What can go wrong after fine-tuning, and how do you check for it?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-080",
+        "text": "API model or self-hosted open-weights model: how do you decide?",
+        "level": "staff"
+      },
+      {
+        "id": "ai-081",
+        "text": "When does distilling a large model into a small fine-tuned model pay off?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Evals: offline",
+    "items": [
+      {
+        "id": "ai-082",
+        "text": "Why are evals the core of AI engineering, and how are they different from unit tests?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-083",
+        "text": "What is a golden dataset, and how big should it be when you start?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-084",
+        "text": "How do you build a golden set when you have no labeled data?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-085",
+        "text": "What is error analysis, and why should you do it before choosing metrics?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-086",
+        "text": "Which metrics would you use to evaluate a RAG system?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-087",
+        "text": "Reference-based or reference-free metrics: when do you use each?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-088",
+        "text": "Your eval score went from 80% to 82%. How do you know whether the change is real or noise?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-089",
+        "text": "How do you run evals in CI when someone changes a prompt or a model?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-090",
+        "text": "What is eval contamination or leakage, and how do you prevent it?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-091",
+        "text": "Your eval scores are high, but users still complain. What went wrong?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-092",
+        "text": "How do you evaluate a feature with no single right answer, such as summarization?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-093",
+        "text": "How do you stop a golden set from going stale?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-094",
+        "text": "How should you balance easy and hard cases in an eval set?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-095",
+        "text": "Design the evaluation strategy for a new LLM product, from day zero to six months after launch.",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "LLM-as-judge and online evals",
+    "items": [
+      {
+        "id": "ai-096",
+        "text": "What is LLM-as-a-judge, and when is it useful?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-097",
+        "text": "What biases does an LLM judge have?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-098",
+        "text": "How do you check that an LLM judge agrees with human reviewers?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-099",
+        "text": "Pairwise comparison or absolute scoring: which do you use with an LLM judge?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-100",
+        "text": "How do you evaluate a multi-turn conversation rather than a single reply?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-101",
+        "text": "What online signals tell you an LLM feature is working in production?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-102",
+        "text": "How do you run an A/B test on a prompt change, and how many users do you need?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-103",
+        "text": "The judge says the new model is better, but the A/B test shows no difference. How do you explain it?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-104",
+        "text": "How do offline evals, online evals and A/B experiments fit together?",
+        "level": "staff"
+      },
+      {
+        "id": "ai-105",
+        "text": "How would you build an evaluation platform that 30 product teams share?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Guardrails and prompt injection",
+    "items": [
+      {
+        "id": "ai-106",
+        "text": "What are guardrails in an LLM application?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-107",
+        "text": "What is prompt injection, and how is it different from jailbreaking?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-108",
+        "text": "What is indirect prompt injection? Give an example with RAG or email.",
+        "level": "junior"
+      },
+      {
+        "id": "ai-109",
+        "text": "Why can't you fix prompt injection by telling the model to ignore instructions inside documents?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-110",
+        "text": "What is the \"lethal trifecta\" for LLM applications?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-111",
+        "text": "How do you detect and remove personal data (PII) before sending text to an LLM provider?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-112",
+        "text": "What is improper output handling, and why must LLM output be treated as untrusted input?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-113",
+        "text": "How do you defend a RAG application against prompt injection hidden in retrieved documents?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-114",
+        "text": "How do you keep a chatbot on topic without blocking real users?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-115",
+        "text": "How do you red-team an LLM application before launch?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-116",
+        "text": "Guardrails add latency. How do you keep them fast?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-117",
+        "text": "Design the safety layer for a bank's customer-facing LLM assistant.",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Cost and latency",
+    "items": [
+      {
+        "id": "ai-118",
+        "text": "How do you choose max_tokens for a call, and what happens if it is too low or too high?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-119",
+        "text": "What is the difference between exact-match caching and semantic caching for LLM responses?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-120",
+        "text": "When do you use a batch API instead of real-time calls?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-121",
+        "text": "How does prompt caching (prefix caching) work, and how do you structure prompts to benefit from it?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-122",
+        "text": "What is model routing, and how do you decide which requests can go to a cheaper model?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-123",
+        "text": "How do you reduce output tokens without hurting answer quality?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-124",
+        "text": "What can go wrong with semantic caching?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-125",
+        "text": "How do you handle provider rate limits (HTTP 429) under heavy traffic?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-126",
+        "text": "Your LLM bill doubled this month. How do you find out why?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-127",
+        "text": "How do you set and enforce token budgets per user or per tenant?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-128",
+        "text": "What is a model cascade, and what signal decides when to escalate to a bigger model?",
+        "level": "staff"
+      },
+      {
+        "id": "ai-129",
+        "text": "p50 latency is 2 seconds but p99 is 12 seconds. What do you investigate?",
+        "level": "staff"
+      },
+      {
+        "id": "ai-130",
+        "text": "How do you design a fallback for when your main LLM provider has an outage?",
+        "level": "staff"
+      },
+      {
+        "id": "ai-131",
+        "text": "Cut the cost of an LLM feature serving 10 million requests a day by 60% without hurting quality. Walk through your plan.",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Observability and rollout",
+    "items": [
+      {
+        "id": "ai-132",
+        "text": "What should you log for every LLM call?",
+        "level": "junior"
+      },
+      {
+        "id": "ai-133",
+        "text": "What is a trace in an LLM application, and how do spans help you debug a RAG or agent request?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-134",
+        "text": "Why should you pin a model version instead of using a moving alias such as \"latest\"?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-135",
+        "text": "How do you roll out a new prompt or model safely?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-136",
+        "text": "How do you collect user feedback and turn it into eval cases?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-137",
+        "text": "What dashboards and alerts would you build for an LLM feature?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-138",
+        "text": "How do you detect quality drift when user inputs change over time?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-139",
+        "text": "How do you handle personal data and retention in LLM logs and traces?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-140",
+        "text": "How do you version prompts, models and retrieval settings together?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Production failures and incidents",
+    "items": [
+      {
+        "id": "ai-141",
+        "text": "What is hallucination in a RAG system, and how do you measure groundedness?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-142",
+        "text": "Your RAG app suddenly answers with stale information. What do you check?",
+        "level": "mid"
+      },
+      {
+        "id": "ai-143",
+        "text": "After a model upgrade, the JSON parse failure rate jumped from 0.1% to 4%. Walk through the incident.",
+        "level": "senior"
+      },
+      {
+        "id": "ai-144",
+        "text": "The app works in testing but fails on long documents in production. Why?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-145",
+        "text": "Users found a way to make your chatbot reveal its system prompt. How do you respond?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-146",
+        "text": "Latency spikes every weekday at 9 a.m. How do you diagnose it?",
+        "level": "senior"
+      },
+      {
+        "id": "ai-147",
+        "text": "A retry storm after a provider timeout tripled your bill. What happened, and how do you prevent it?",
+        "level": "staff"
+      },
+      {
+        "id": "ai-148",
+        "text": "An answer from your assistant caused a customer complaint and possible legal exposure. How do you run the incident and the follow-up?",
+        "level": "staff"
+      },
+      {
+        "id": "ai-149",
+        "text": "How do you make an LLM system, whose answers can change from run to run, reliable enough to promise an SLA?",
+        "level": "staff"
+      },
+      {
+        "id": "ai-150",
+        "text": "Design an AI assistant over internal company knowledge for 10,000 employees, end to end.",
+        "level": "staff"
+      }
+    ]
+  }
+]

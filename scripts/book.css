@@ -1,0 +1,32 @@
+/* A cover and one printable study sheet per question. */
+@page{size:840px 1300px;margin:0}
+@font-face{font-family:Inter;src:url(../public/inter.ttf);font-weight:100 900}
+*{box-sizing:border-box;print-color-adjust:exact}
+body{margin:0;font:16.25px/1.43 Inter,Arial,sans-serif;color:#2b2733}
+section{position:relative;width:840px;height:1299px;padding:32px 46px;break-before:page}
+header,footer,nav a{display:flex;justify-content:space-between;align-items:center}
+header,footer{font-size:13px;font-weight:600;color:#665f72}
+header{border-bottom:1px solid #ded8eb;padding-bottom:13px;margin-bottom:18px}
+footer{position:absolute;left:46px;right:46px;bottom:26px;border-top:1px solid #ded8eb;padding-top:10px}
+a,label,h2{color:#5936a6;text-decoration:none}
+label{font-size:.85em;text-transform:uppercase;letter-spacing:.1em;font-weight:680}
+h1,h2{line-height:1.22;letter-spacing:-.03em}
+h1{font-size:1.64em;margin:.27em 0 .5em}
+h2{font-size:1.2em;margin:.75em 0 .32em}
+p,ul{margin:0 0 .55em}
+ul{padding-left:1.26em}
+li{margin:.16em 0}
+li::marker{color:#7959ba}
+.figure{display:block;width:100%;height:auto;max-height:19em;object-fit:contain;background:#edeaf0;border-radius:10px;margin:.85em 0 .5em}
+figcaption{font-size:.83em;color:#625b6d;font-style:italic}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:2em;border-top:1px solid #ded8eb;margin-top:1em;font-size:.91em}
+.bottom h2{font-size:1.13em}
+.bottom p{margin-bottom:.9em}
+.bottom a{font-weight:570;color:#39265f}
+#contents{background:#fbf9ff}
+#contents img{display:block;margin:45px auto 30px}
+#contents h1{font-size:56px;letter-spacing:-.035em;margin:0}
+#contents p{color:#61576f;margin:10px 0 34px;font-size:18px}
+nav a{font-size:18px;font-weight:550;color:#302638;gap:20px;line-height:46px;border-bottom:1px solid #e3deec}
+nav b{color:#6944c4}
+nav span{margin-left:auto;font-size:15px;color:#695e78}

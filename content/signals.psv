@@ -1,0 +1,200 @@
+1|Elapsed time per request|Completions per second|Queue wait in the latency budget|A batch size or timer tied to the user experience
+2|Delay versus link capacity|Achieved payload rate|Sequential round trips on the critical path|A workload that benefits from more bandwidth
+3|An intuitive reading of each percentile|A counterexample to averaging p99s|Aligned counts and time windows|The resolution limit of histogram buckets
+4|A stable observation interval|Consistent rate and time units|Mean occupancy of the specific resource|Headroom checked against queue delay
+5|Reasonable orders of magnitude|Conversion into common units|Why dependent remote reads dominate|A concrete batching or locality decision
+6|The complement of all calls being fast|An explicit independence assumption|The 63.4% page-level result|A mitigation with a bounded cost
+7|Execution time versus time in line|The effect of shrinking spare capacity|A simple model with stated assumptions|A measurable scale-out trigger
+8|A cold connection timeline|An explanation for the warm 200 ms|Device-side timing evidence|The limit of moving only TLS termination
+9|The minimum stage capacity|Measured work in each queue|A way to accelerate enrichment|The next bottleneck after scaling
+10|A realistic arrival schedule|Coordinated omission demonstrated with a stall|Timeouts and dropped attempts accounted for|A user-side measurement boundary
+11|Assumptions stated before arithmetic|Rates separated from totals|An independent unit check|A design choice sensitive to the estimate
+12|One billion requests per day|Conversion using seconds per day|Peak figures clearly labeled as assumptions|A plan to validate burstiness
+13|Binary versus decimal prefixes|Eight bits per byte|A useful time conversion|A sanity check on transfer duration
+14|An explicit file size assumption|Logical volume over five years|Derivatives and copies accounted for|A separate storage plan for metadata
+15|A benchmarked socket limit|Memory per live connection|Both directions of heartbeat traffic|Capacity for simultaneous reconnects
+16|The 200 GB raw upper bound|A realistic overhead allowance|A distinction between popularity and capacity|A trace-based hit-rate estimate
+17|Thirty as the arithmetic floor|A definition of safe per-node throughput|Rounding up after applying headroom|A check of the surviving fleet
+18|Authors distinguished from active readers|A stated post size and rate|Media volumes priced separately|Bounded timelines of references
+19|Random IOPS at a stated block size|Both device counts|A separate usable-capacity bound|Latency during rebuild and background work
+20|Ingress in bytes per second|Seven days of replicated storage|Independent producer and consumer bounds|Time to recover from lag
+21|Client capabilities and ownership|A fitting example for each API style|Caching and streaming constraints|Bounded query and resolver work
+22|Safe versus idempotent methods|The meaning of repeating an effect|Different valid responses to a retry|A durable key for non-idempotent work
+23|Direction and frequency of updates|Idle request cost|State held by open connections|Recovery from a missed event
+24|Work discarded by OFFSET|A deterministic composite order|An index matching the cursor predicate|Behavior when rows move between pages
+25|Semantic compatibility|Parallel support for old clients|Client-specific migration evidence|A controlled retirement window
+26|Token balance and refill rate|Capacity of the waiting queue|An explicit burst calculation|Rejection before deadlines expire
+27|A boundary-straddling example|Atomic admission using a trailing window|The cost of per-request timestamps|The approximation error of weighted counts
+28|Identity available at each layer|Separate resource and customer limits|A useful 429 response|Client behavior on retry
+29|A two-gateway interleaving|One atomic admission decision|Expiry in the same operation|An outage and duplicate policy
+30|The bottleneck being relieved|How state constrains scale-out|A reason to start on one machine|Recovery after machine loss
+31|Requests served by interchangeable instances|Session and upload ownership|Revocation and expiry|A mid-workflow restart test
+32|Flow versus HTTP request routing|Visibility into encrypted traffic|A path-based example|Uneven work over multiplexed connections
+33|When turns approximate equal work|Weights matched to capacity|The cost of long-lived requests|A load signal for unequal jobs
+34|Removal from readiness first|Allowance for route propagation|Treatment of active streams|A bounded termination deadline
+35|How the client stays attached|Load skew and loss of local state|Moving live sessions safely|A check for unexpected logouts
+36|Resolver caching and existing sockets|Why a new TTL acts too late|A planned cutover sequence|An alternative for fast failover
+37|The forwarding responsibility|The backend selection policy|The external policy boundary|How one process can play several roles
+38|Detection plus startup time|Demand measured before CPU saturates|A calculation of accumulated backlog|Admission limits during the gap
+39|Two fresh random samples|A current load comparison|A probability argument|Limits of stale or uneven measurements
+40|Routing based on health and latency|The home of authoritative data|A single writer during failover|Spare capacity and acceptable data loss
+41|A redundant entry address|Independent failure domains|Capacity after losing one balancer|Route withdrawal tested under load
+42|What work a hit avoids|A placement choice based on locality|An acceptable age for cached data|Origin load after a miss
+43|Population on a miss|Commit before invalidation|Repair of failed invalidation|An explanation of stale concurrent fills
+44|Age versus memory pressure|Recency versus frequency|A scan-resistant policy|Expiry tied to source freshness
+45|Operations required by the caller|The simplest adequate data structure|A recovery plan for valuable state|A workload-specific comparison
+46|When the caller receives success|Where unflushed changes live|An example of acceptable loss|Recovery from a partial write
+47|The read paused before filling|A newer commit followed by deletion|The delayed stale write|A version check that survives the delete
+48|A quantified miss burst|One refresh owner per key|Bounded waiting and owner failure|Why expiry jitter alone falls short
+49|Repeated versus distinct absent IDs|Short-lived negative results|False positives and newly created keys|An origin traffic ceiling
+50|The last durable snapshot or log position|How sync policy affects latency|Recovery decisions for all three workloads|A restore exercise
+51|The edge-to-origin miss path|Proactive versus demand-based distribution|Coalescing at the shield|A cache key that respects representation
+52|Immutable versioned assets|A revalidated HTML entry point|Publication in dependency order|Support for older open tabs
+53|Freshness before validation|ETag and If-None-Match|A body-free 304 versus a new 200|The distinction between no-cache and no-store
+54|A worst-case stale refill|The source freshness deadline|Invalidation across application replicas|Version checks for critical reads
+55|A twentyfold miss surge|A tested limit on origin traffic|Priority and fallback rules|A gradual refill rehearsal
+56|Required transaction boundaries|The actual read and write patterns|Scale and schema evolution|The operational cost of another store
+57|A seek rather than a scan|Leftmost index columns|Equality and order addressed together|Measured write and storage overhead
+58|All four ACID properties|A transfer conserving the total|Concurrent withdrawal protection|Crash behavior at commit
+59|Dirty and non-repeatable reads|Phantom examples|Write skew under snapshot isolation|Whole-transaction retry after abort
+60|How the engine lays out writes|Background compaction debt|Read and space amplification|Performance after the initial write burst
+61|Update granularity and access interface|A suitable store for each example|Shared filesystem semantics|Durability of database flushes
+62|Receipt versus persistence versus replay|Which replica must respond|Latency and availability costs|Behavior after a replica timeout
+63|Log durability before page flush|The commit acknowledgement point|Redo from a checkpoint|Protection against replaying a change twice
+64|The lagging replica timeline|A session-specific freshness requirement|Waiting or routing by log position|A bounded fallback to the primary
+65|Which acknowledged changes are exposed|Fencing the old writer|Choice of promotion candidate|Recovery of external business effects
+66|How concurrent edits are detected|What a timestamp can discard|A merge policy grounded in field meaning|Recording a resolved revision
+67|Definitions of N, R and W|An explicit intersecting replica|How failures affect available responses|Limits of the intersection proof
+68|An expand-and-contract rollout|Resumable, throttled backfill|Handling concurrent writes and metadata locks|Read comparison before removal
+69|Distinct keys versus additional copies|A physical placement calculation|Read scale versus storage scale|Independent replica failure domains
+70|Locality of range scans|A moving write hotspot|Hashing and scatter-gather costs|A time-plus-bucket alternative
+71|The dominant access pattern|Cardinality and skew for all three keys|The busiest author’s load|Cross-shard queries and secondary views
+72|The ring successor rule|The interval that changes owner|Virtual versus physical placement|Movement measured by bytes as well as keys
+73|Read, write and fan-out pressure separated|A bounded publish path|Hybrid feed assembly|Freshness and hot-key measurements
+74|A versioned map of logical slots|A snapshot and an ordered change stream|A fenced ownership switch|A rollback plan after destination writes
+75|Why a local top ten can suffice|Complete ownership of each score|Consistent time windows and ties|When to precompute the ranking
+76|How the index is partitioned|Routing with and without the base key|The additional write path|Temporary divergence from the source
+77|A concrete need for placement control|A cached directory version|Rejection of writes to the former owner|A highly available mapping service
+78|A complete 64-bit allocation|Worker identity uniqueness|Counter exhaustion and restart handling|Approximate rather than global time order
+79|Isolation of data and resources|Tenant-aware keys and constraints|Cost of operating many databases|A migration trigger for outliers
+80|Evidence from queries and wait times|Lower-cost fixes first|A measured single-writer limit|Migration and cross-shard transaction costs
+81|A burst and drain calculation|An explicit acceptance contract|Duplicate and poison handling|A maximum useful queue age
+82|Who receives each task or fact|Independent subscriber positions|Retention and replay requirements|An appropriate workload for each model
+83|The possible loss and duplication cases|Where acknowledgement happens|A boundary for exactly-once effects|A concrete deduplication key
+84|Key-to-partition mapping|Independent consumer groups|A partition-based concurrency bound|Preserving application order after delivery
+85|A stable business identity|Uniqueness under concurrent delivery|Atomic deduplication and mutation|Handling external effects and retention
+86|Lag slope per partition|Waiting versus CPU saturation|Capacity left after new arrivals|A measured catch-up deadline
+87|A safe decoding boundary|Transient versus permanent errors|Durable quarantine before advancing|An ordered, observable replay process
+88|The dual-write crash window|One database transaction for intent and order|A retrying relay|Idempotent handling after duplicate publication
+89|A coordinated snapshot boundary|Offsets and per-key ordering|Versioned updates and deletions|Rebuild after lost log history
+90|Offsets and output committed together|Isolation of aborted records|An external effect outside Kafka|A recovery path for a repeated input
+91|Time retention versus latest keyed values|The role of tombstones|Consumer offset reset|Which history a replay cannot recover
+92|Limits of partition ordering|Source versions and event identity|A gap or stale-event policy|A state machine that resists regression
+93|Durable storage by due time|Exclusive claiming and retries|Delivery capacity at a busy instant|Cancellation and timezone semantics
+94|Whether the caller needs a decision|Behavior while a dependency is down|Eventual completion and repair ownership|Visibility across the full workflow
+95|A real partition between live nodes|Real-time consistency stated precisely|A successful response from every healthy node|The indistinguishable histories argument
+96|A precise definition of strong reads|Conditions for eventual convergence|A safe stale result|An invariant requiring coordination
+97|The partition-time choice|The ordinary latency choice|Two concrete operation configurations|Why labels change with settings
+98|Operations versus transactions|A real-time ordering constraint|A serial but stale history|What strict serializability adds
+99|All three session guarantees|A visible violation|A watermark or predecessor dependency|Behavior when switching devices
+100|A cause and dependent effect|The freedom to reorder independent work|How dependencies travel with updates|Handling a missing parent
+101|A completed quorum versus a partial write|Two ordered reads with different replies|Why overlap is insufficient|An appropriate stronger protocol
+102|A separate component for each writer|Component-wise comparison|An incomparable pair|Reconciliation and metadata growth
+103|Single-writer counter components|Maximum for merging and sum for reading|Convergence under repeated delivery|The limit for constrained balances
+104|An example of clock skew|The Lamport update rule|Why scalar order does not prove causation|The role of physical-time uncertainty
+105|A specific invariant per feature|The customer cost of stale data|A normal and degraded behavior|A measurable promise for product owners
+106|Clarifying the required guarantee|Majority versus all-site latency|The client-to-leader leg|Behavior when a continent disconnects
+107|A decision that must survive a crash|Intersecting voting majorities|Preservation of committed history|Safety when progress is impossible
+108|The majority formula|Failure tolerance for each group size|The marginal cost of even voter counts|Placement across correlated failures
+109|Randomized timeouts and new terms|One vote per term|Log freshness and majority requirements|Recovery from a split vote
+110|Previous log position matching|Recovery of a divergent suffix|The current-term commit rule|Application after committed progress
+111|A pause outliving the lease|Increasing grant numbers|Atomic rejection at the destination|Persistence of the highest accepted grant
+112|Cost of simultaneous owners|Owner-checked release|Durability of a coordinator grant|Enforcement at the resource
+113|A durable prepare promise|The coordinator’s recorded decision|Why a prepared participant must wait|Recovery without conflicting outcomes
+114|Local transaction boundaries|A compensating action for each commitment|Handling uncertain financial outcomes|Durable and repeatable recovery steps
+115|Leader replacement during a run|A unique settlement scope and date|Fencing and durable checkpoints|Execution attempts versus committed effects
+116|An explicit observation window|Conversion of each target to lost time|The tenfold improvement per nine|Request-based versus time-based impact
+117|A measurable indicator|A target over a defined period|Contractual consequences|A case where the internal goal is stricter
+118|A caller’s remaining budget|A measured timeout percentile|Coverage of setup and transfer|Cancellation of useless work
+119|Which condition removes traffic|Which condition restarts a container|Protection during a long startup|Avoiding a dependency-driven restart loop
+120|Multiplication with an independence assumption|A calculation for redundant alternatives|Shared risks and correlated outages|Time and capacity to switch paths
+121|The allowed fraction of bad requests|Consumption over a fixed window|A burn-rate example|A clear change or release policy
+122|A synchronized failure example|Increasing delays with a cap|Independent random jitter|A total deadline and retry eligibility
+123|Closed, open and half-open behavior|A meaningful failure observation window|Limited recovery probes|A fallback and per-dependency metrics
+124|The shared resource that runs out|Separate capacity for critical calls|A bounded queue and fallback|An isolation test under injection
+125|Initial attempts counted separately|The number of retrying boundaries|Multiplication of worst-case calls|One owner of a shared retry budget
+126|Queue age before saturation|Priorities backed by user impact|Fast, explicit rejection|Useful completions measured through recovery
+127|A minimum viable page|Bounded optional dependencies|A safe policy for unverified prices|A measure of degraded experiences
+128|An example of each telemetry type|Request-focused RED signals|Resource-focused USE signals|Correlation without excessive label cardinality
+129|Validation beyond type checking|A gradual, observable rollout|Last-known-good behavior|Verified rollback across the fleet
+130|Per-journey recovery targets|Alternatives priced by readiness|Hidden regional dependencies|A timed, data-verified recovery drill
+131|An evidence-based timeline|System conditions rather than blame|Actions ranked by avoided harm|An owner, date and verification method
+132|Ownership of vehicles, floors and spaces|A replaceable allocation strategy|A ticket with fixed pricing terms|Safe payment and exit transitions
+133|Explicit motion and door states|Events separated from guards|Obstruction and lock handling|A fault path independent of scheduling
+134|A key-to-node map|Constant-time unlink and promotion|Eviction from both structures|Invariant checks at small capacities
+135|The last-space race|A single conditional winning update|Atomic creation of the ticket|A retry that returns the existing claim
+136|The two complete floor sequences|The correct travel totals|Reversal at the last pending stop|A bound on exceptional passenger waits
+137|Recognition that hits mutate state|One lock for each map and list pair|Approximate versus exact recency|Skew and contention measured together
+138|Reverse counts maintained on every mutation|First old values per frame|Nested rollback and commit semantics|Missing keys distinct from stored nulls
+139|Immutable expense evidence|Pluggable share calculation|Rounding in minor units|Balances that reconcile after settlements
+140|Net positions summing to zero|Matching and reinserting nonzero remainders|A transfer bound and time complexity|A counterexample to greedy optimality
+141|Show-specific inventory|All-or-nothing group reservation|Payment outside the database transaction|One confirmed ticket per seat and show
+142|An atomic claim on show and seat|A unique hold owner and deadline|Confirmation racing expiry|A remedy for late captures
+143|Allowed transitions and guards|An unknown payment outcome|Cancellation and separate refund progress|Idempotent handling of late callbacks
+144|A narrowly agreed user journey|Load and freshness assumptions|A time-boxed design and deep dive|A closing trade-off and failure review
+145|Creation and lookup contracts|Collision-safe code ownership|Cache policy for mutable redirects|Measurement outside the critical path
+146|Base62 capacity at each length|Predictability versus random collisions|Ownership of identical destinations|Concurrent conflict handling
+147|Durable acceptance before acknowledgement|Deduplication on retry|An offline inbox and reconnect cursor|Separate delivery and read evidence
+148|A sequence within each conversation|Per-device contiguous progress|A definition for each receipt|Treatment of gaps and offline changes
+149|The cost per publication and per read|An explicit hybrid rule|A bounded reference cache|Visibility checks during assembly
+150|A common intake contract|Channel and consent rules|Priority capacity isolated from campaigns|Provider receipts and deduplication
+151|An estimate of location write rate|Expiry of stale locations|Candidate search before ETA ranking|A conditional, exclusive assignment
+152|A stable intent and payload check|Explicit authorization and capture states|A balanced, uniquely posted journal|Reconciliation with the provider
+153|Inverted index and filter fields|Balanced shards with read replicas|Top-result merging under a deadline|Versioned refresh and checkout revalidation
+154|A latency budget including the client|Precomputed top completions|Hot-prefix replication and refresh|Suppression of stale responses
+155|Resumable direct upload|Independent rendition jobs|A manifest referencing complete segments|Adaptive playback and CDN reuse
+156|A reason for pull or push|Series identity and time-based storage|Cardinality estimated as a product|Label budgets and missing-target behavior
+157|When an author switches paths|Raw timeline memory and copies|Bounded candidate merging|Ranking and deduplication during transition
+158|A unique delivery identity|Rechecking quiet hours and consent|A safe response to an ambiguous send|A total retry and frequency budget
+159|A fair comparison of three indexes|Neighboring cells at boundaries|High-density pickup handling|Final reservation outside the location index
+160|Explicit uncertainty after timeout|A persisted provider reference|A shared state transition for polls and callbacks|Reconciliation without a second debit
+161|Stable logical placement|A versioned client routing map|A safe promotion or refill path|Memory and traffic isolation per tenant
+162|Distinct physical replicas|Temporary substitute placement|Delivery of hints after recovery|Periodic repair and tombstone retention
+163|Average successful fetch rate|An eligible frontier per host|URL and content deduplication|Limits and backoff during recrawls
+164|Chunk identity scoped by access rights|A conditional manifest commit|Conflict preservation across devices|Safe reclamation of orphan data
+165|A precisely bounded rolling window|Complete counts before top-k selection|Hot-tag distribution|Late data and replay rules
+166|Local evaluation from a versioned snapshot|Stable user buckets|Recovery of missed updates|A tested shutdown and rollback path
+167|Combined stored bitrate|Actual delivered bitrate per viewer|Explicit price and time units|An audience-dependent break-even point
+168|Capacity with replication and fill margin|Physical operations including writes|Bandwidth from item size|A check on skew and zone loss
+169|Daily bytes and retention cost|A durable burst and recovery buffer|Selective indexing versus archival storage|Tenant quotas and redaction
+170|A collaboration model matched to connectivity|Ordering and transformation of edits|Ephemeral presence versus durable history|Reconnection and duplicate suppression
+171|The app and PSP bank boundary|NPCI’s routing role|Separate debit and credit authorities|Status recovery using one transaction reference
+172|A peak-second calculation|Safe admission based on downstream limits|A durable place in line|Cheap position checks and single-use permits
+173|A durable order timeline|Separate restaurant and courier decisions|Compensation for rejected orders|Handoff evidence and reconnect behavior
+174|Capture-to-screen delay components|Segment duration and live offset|Partial segments and playlist discovery|Stall risk and request overhead
+175|A pending case under the original reference|Authoritative bank and network evidence|Credit versus verified reversal|Escalation and communication deadlines
+176|Half-open journey intervals|Atomic segment conflict detection|Shared physical capacity across quotas|Hold expiry under contention
+177|Food readiness versus courier arrival|Capacity and commitment checks|A bounded detour for both orders|Updating ETA from actual milestones
+178|A time budget from shelf to door|Basket-wide availability at one store|Reserved quantities and stock corrections|A revised promise when demand is high
+179|Aggregate and regional delivery bandwidth|Redundant aligned encoding|Shielding synchronized live misses|Bitrate adaptation and exercised failover
+180|Fair admission without promising stock|One authority for the thousand units|Payment tied to a live hold|Conservation of available, held and sold units
+181|A bank-specific peak model|Outstanding calls estimated from wait time|Separate resources for status resolution|A safe pending-payment experience
+182|A definition of eligible participation|A transparent allocation policy|Access for legitimate shared-network users|Comparable outcome and false-denial measures
+183|An event-aligned burst calculation|Shared score snapshots and partitioned writes|Resource isolation from video playback|Graceful degradation during synchronized peaks
+184|Workload-specific forecasts and owners|End-to-end rehearsal milestones|Launch gates based on measured results|A staffed rollback and incident plan
+185|A recommendation proportional to team size|Real boundaries inside the monolith|An evidence-based extraction trigger|Ownership after deployment
+186|The coupling being removed|Whether a reply is required|Replay and delay requirements|Operational cost and late-event behavior
+187|Must-have constraints before pricing|A representative relevance benchmark|Comparable support and recovery costs|An exit plan and review threshold
+188|Consumer discovery including historical readers|Compatible defaults and semantics|Old-new contract tests both ways|Evidence for retiring the old version
+189|A query-to-key coverage matrix|Snapshot plus ordered change capture|Version-aligned semantic comparisons|Fenced cutover with a viable rollback
+190|A bounded customer population|Independent resources and data|A safe tenant move between owners|An actual containment experiment
+191|A credible forecast with alternatives|Early work on hard-to-reverse choices|Runway tied to migration lead time|An explicit cost of premature scale
+192|Cash savings versus exit run rate|Cost per successful business operation|Reliability gates during right-sizing|Invoice-based tracking without double counting
+193|Distinct scopes for payment and personal data|India-based storage including derived copies|Applicable transfer, purpose and retention rules|Verification of vendor and support paths
+194|Bank-specific resource isolation|Different handling of rejection and uncertainty|Protected reconciliation capacity|Measured, gradual recovery
+195|Requirements and alternatives before implementation|A concrete failure walkthrough|Blocking risks distinguished from preferences|A written decision with named owners
+196|Discovery beyond live API traffic|A comparison without duplicate charges|A single collecting authority during migration|A tested archive and final shutdown evidence
+197|A measured source of developer friction|A representative voluntary pilot|Support for existing applications|Adoption measured through continued use
+198|A specific cost of recurring friction|A bounded improvement with a payback estimate|A shared product and engineering decision|Evidence after the pilot
+199|Validation of the percentile and impact|A matched cohort comparison|Critical-path evidence beyond deployments|A falsifiable hypothesis and recovery check
+200|Commands and invariants behind each field|Current profile versus purchase history|One writer per business decision|Independent releases tested with real changes

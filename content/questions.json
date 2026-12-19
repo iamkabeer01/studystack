@@ -1,0 +1,1077 @@
+[
+  {
+    "title": "Latency and throughput",
+    "items": [
+      {
+        "id": "sd-001",
+        "text": "What is the difference between latency and throughput? Can a system have good throughput and bad latency?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-002",
+        "text": "How are bandwidth, latency and throughput different? When does a faster network link not make your page load faster?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-003",
+        "text": "Why do engineers talk about p50, p95 and p99 latency instead of the average, and how do you get one p99 across 50 servers?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-004",
+        "text": "What is Little's Law, and how would you use it to size a thread pool or connection pool?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-005",
+        "text": "Give rough latency numbers for a memory read, an SSD read, a network round trip in a data center, a disk seek and a cross-continent round trip. Why do they matter in design?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-006",
+        "text": "A page calls 100 backend servers in parallel and waits for all of them. Each server is slow only 1% of the time. How often is the page slow, and what can you do about it?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-007",
+        "text": "Why does latency shoot up when a server goes from 70% to 95% CPU, even though it still has spare capacity?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-008",
+        "text": "A mobile app in India calls an API hosted in the US. The first request takes about 600 ms but later ones take about 200 ms. Explain why, and how you would reduce it.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-009",
+        "text": "An order pipeline has four stages: validate (5,000/s), enrich (1,200/s), price (3,000/s) and save (2,500/s). What is the throughput of the whole pipeline, and how do you find and fix the bottleneck in a real system?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-010",
+        "text": "Your load test reports a p99 of 1 ms, but users complain about multi-second delays. What could be wrong with the measurement?",
+        "level": "senior"
+      }
+    ]
+  },
+  {
+    "title": "Back-of-envelope estimation",
+    "items": [
+      {
+        "id": "sd-011",
+        "text": "How do you approach a back-of-the-envelope estimate in a system design interview?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-012",
+        "text": "An app has 100 million daily active users and each user makes about 10 requests a day. Estimate average and peak requests per second.",
+        "level": "junior"
+      },
+      {
+        "id": "sd-013",
+        "text": "Which powers of two and unit conversions should you know by heart for system design estimates?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-014",
+        "text": "Estimate the storage needed for photos in an Instagram-like app that receives 10 million photo uploads per day, over 5 years.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-015",
+        "text": "Estimate the gateway servers and memory needed to hold 50 million concurrent WebSocket connections, and the traffic the heartbeats alone produce.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-016",
+        "text": "You have 100 million items, each about 2 KB, and want to cache the hot ones. How much memory do you need, and what hit rate can you expect?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-017",
+        "text": "Peak traffic is 60,000 requests per second and one server handles about 2,000 requests per second. How many servers do you need?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-018",
+        "text": "Estimate the storage for posts in a Twitter-like service with 200 million daily active users over 5 years. What would you store where?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-019",
+        "text": "A database needs 20,000 random reads per second from disk. How many disks do you need with hard drives versus SSDs, and what usually decides the answer?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-020",
+        "text": "You need to ingest 200,000 events per second of about 1 KB each into Kafka and keep them for 7 days. Estimate throughput, storage and partition count.",
+        "level": "senior"
+      }
+    ]
+  },
+  {
+    "title": "APIs and rate limiting",
+    "items": [
+      {
+        "id": "sd-021",
+        "text": "When would you choose REST, gRPC or GraphQL for an API?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-022",
+        "text": "Which HTTP methods are idempotent, and why does it matter when a client retries?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-023",
+        "text": "For live updates, such as a delivery tracker or a chat, how do you choose between polling, long polling, Server-Sent Events and WebSockets?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-024",
+        "text": "Why is offset pagination (LIMIT 20 OFFSET 100000) a problem, and how does cursor pagination fix it?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-025",
+        "text": "How do you version a public API, and how do you retire an old version without breaking clients?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-026",
+        "text": "Compare the token bucket and leaky bucket rate-limiting algorithms. What happens to a sudden burst under each?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-027",
+        "text": "A fixed-window limiter allows 100 requests per minute. How can a client still send 200 requests in about two seconds, and how do sliding windows fix it?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-028",
+        "text": "Where should rate limits be enforced in a large system, and what should the API return to a limited client?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-029",
+        "text": "Your rate limiter uses Redis GET then SET across many gateway nodes, and clients exceed their limit under load. Why, and how do you fix it?",
+        "level": "senior"
+      }
+    ]
+  },
+  {
+    "title": "Scaling and load balancing",
+    "items": [
+      {
+        "id": "sd-030",
+        "text": "What is the difference between vertical and horizontal scaling? When would you choose each?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-031",
+        "text": "What does it mean for a service to be stateless, and where do you keep user session data?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-032",
+        "text": "What is the difference between a Layer 4 and a Layer 7 load balancer?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-033",
+        "text": "Explain round robin, weighted round robin and least connections. When does round robin work badly?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-034",
+        "text": "How do load balancer health checks and connection draining work during a deploy?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-035",
+        "text": "What are sticky sessions, and what problems do they cause at scale?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-036",
+        "text": "Can you use DNS for load balancing and failover? What is the problem with DNS TTLs?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-037",
+        "text": "What is the difference between a reverse proxy, a load balancer and an API gateway?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-038",
+        "text": "Your service autoscales on CPU, yet users still see errors during traffic spikes. Why, and how would you fix it?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-039",
+        "text": "What is the 'power of two choices' in load balancing, and why does it work so well?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-040",
+        "text": "Your users are in India, Europe and the US. How do you route each user to the best region, and what happens when a region fails?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-041",
+        "text": "The load balancer itself is a single point of failure. How do you make it highly available?",
+        "level": "senior"
+      }
+    ]
+  },
+  {
+    "title": "Caching and CDNs",
+    "items": [
+      {
+        "id": "sd-042",
+        "text": "Why do we cache, and where can caches live in a typical web system?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-043",
+        "text": "Walk me through the cache-aside pattern for reads and for writes.",
+        "level": "junior"
+      },
+      {
+        "id": "sd-044",
+        "text": "What are TTL, LRU and LFU in caching? Which would you use?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-045",
+        "text": "Redis or Memcached: how do you choose?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-046",
+        "text": "Compare write-through, write-back and write-around caching. When is each a good idea?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-047",
+        "text": "Even with 'update the database, then delete the cache', a user sometimes sees stale data for minutes. How can that happen?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-048",
+        "text": "A very popular cache key expires and the database suddenly gets thousands of identical queries. What is this, and how do you prevent it?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-049",
+        "text": "Attackers request random product IDs that do not exist, so every request misses the cache and hits the database. How do you protect it?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-050",
+        "text": "Redis offers RDB snapshots and an AOF log. What can you lose on a crash with each, and which would you pick for a session store, a rate limiter and a leaderboard?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-051",
+        "text": "How does a CDN work? Explain pull versus push, and what an origin shield does.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-052",
+        "text": "You ship a new version of your web app, but some users still get the old JavaScript from the CDN. How should you handle cache keys and invalidation for static assets?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-053",
+        "text": "Explain how Cache-Control, ETag and a 304 Not Modified response work together.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-054",
+        "text": "You use a local in-process cache on each app server plus a shared Redis cache in front of the database. How stale can data get, and how do you keep the layers consistent?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-055",
+        "text": "Your Redis cluster restarts and comes back empty during peak hours. The database, which normally sees 5% of reads, falls over. How do you design so this cannot take you down?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Storage and replication",
+    "items": [
+      {
+        "id": "sd-056",
+        "text": "SQL or NoSQL: how do you choose a database for a new feature?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-057",
+        "text": "How does a database index make reads faster, what does it cost, and why does column order matter in a composite index?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-058",
+        "text": "What does ACID mean? Give a real example of each property.",
+        "level": "junior"
+      },
+      {
+        "id": "sd-059",
+        "text": "Explain the common transaction isolation levels and the anomalies each one prevents.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-060",
+        "text": "Compare B-tree and LSM-tree storage engines. Which would you pick for a write-heavy workload?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-061",
+        "text": "What is the difference between block, file and object storage? Where would you store user photos, a database's data files and shared config files?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-062",
+        "text": "Explain synchronous, asynchronous and semi-synchronous replication. What does each cost?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-063",
+        "text": "What is a write-ahead log, and how does it make a database durable after a crash?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-064",
+        "text": "A user edits their profile, the page reloads, and the old name shows. Reads go to replicas. What is happening and how do you fix it?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-065",
+        "text": "With asynchronous replication, the leader crashes and a follower is promoted. What can go wrong, and how do you reduce the risk?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-066",
+        "text": "You run a database with a leader in each of two regions (multi-leader). What happens when both regions update the same record, and how do you resolve it?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-067",
+        "text": "In a leaderless (Dynamo-style) store with N = 3 replicas, explain how read and write quorums work and why R + W > N matters.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-068",
+        "text": "You must add a column and change how an existing column is stored on a 2-billion-row MySQL table that serves live traffic. How do you do it without downtime?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Partitioning and sharding",
+    "items": [
+      {
+        "id": "sd-069",
+        "text": "What is the difference between partitioning (sharding) and replication? Do you need both?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-070",
+        "text": "Compare range partitioning and hash partitioning. What goes wrong if you range-partition orders by creation date?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-071",
+        "text": "How do you choose a shard key? Evaluate user_id, country and created_at for a social app's posts table.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-072",
+        "text": "How does consistent hashing work, and why are virtual nodes used?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-073",
+        "text": "Sharding by user_id works well until a celebrity with 50 million followers posts. Their shard melts. What do you do?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-074",
+        "text": "You need to move from 8 to 16 database shards while the system is live. Walk through the process.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-075",
+        "text": "After sharding by user_id, the product team wants 'top 10 most-liked posts this week across all users'. How do you answer cross-shard queries?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-076",
+        "text": "In a sharded database, what is the difference between a local and a global secondary index? When would you use each?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-077",
+        "text": "What is directory-based sharding, and why might you choose it over pure hash-based placement?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-078",
+        "text": "Design a way to generate unique, roughly time-ordered 64-bit IDs across hundreds of servers without a central database.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-079",
+        "text": "For a multi-tenant SaaS, would you put all tenants in shared tables with a tenant_id column, or give each tenant its own database? What about a mix?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-080",
+        "text": "A team proposes sharding the main PostgreSQL database because it is 'getting slow'. As the staff engineer, what do you ask and what would you try first?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Queues, streams and idempotency",
+    "items": [
+      {
+        "id": "sd-081",
+        "text": "Why would you put a message queue between two services?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-082",
+        "text": "What is the difference between a work queue, publish/subscribe and a log like Kafka?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-083",
+        "text": "Explain at-most-once, at-least-once and exactly-once delivery.",
+        "level": "junior"
+      },
+      {
+        "id": "sd-084",
+        "text": "How do Kafka partitions, message keys and consumer groups work together? What ordering does Kafka guarantee?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-085",
+        "text": "How do you make a message consumer idempotent?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-086",
+        "text": "Consumer lag on your Kafka topic keeps growing. How do you diagnose it and bring it back down?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-087",
+        "text": "One malformed message makes your consumer crash every time, and the queue stops moving. How do you handle poison messages?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-088",
+        "text": "Your order service writes to the database and then publishes an 'OrderPlaced' event to Kafka. Sometimes the event is missing. Why, and what is the transactional outbox pattern?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-089",
+        "text": "What is change data capture (CDC), and how would you use it to keep a search index and a cache in sync with your database?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-090",
+        "text": "Kafka advertises exactly-once semantics. What exactly does it guarantee, and where does it stop?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-091",
+        "text": "Explain Kafka retention, log compaction and replay. When would you use a compacted topic?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-092",
+        "text": "OrderCreated and OrderPaid events for the same order sometimes arrive in the wrong order at a consumer. Why, and how do you fix it?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-093",
+        "text": "Design a way to deliver millions of scheduled messages, such as 'send a reminder 24 hours after sign-up', at the right time.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-094",
+        "text": "Teams are debating whether services should call each other synchronously or communicate through events. How do you decide, as the staff engineer?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Consistency, CAP and PACELC",
+    "items": [
+      {
+        "id": "sd-095",
+        "text": "State the CAP theorem correctly. Why is 'pick any two of three' misleading?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-096",
+        "text": "What is the difference between strong consistency and eventual consistency? Give an example where each is the right choice.",
+        "level": "junior"
+      },
+      {
+        "id": "sd-097",
+        "text": "What does PACELC add to CAP? Place two real databases in it.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-098",
+        "text": "What is the difference between linearizability and serializability?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-099",
+        "text": "Explain read-your-writes, monotonic reads and monotonic writes. Show one violation.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-100",
+        "text": "What is causal consistency? Give an example where its absence confuses users.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-101",
+        "text": "A leaderless store uses N = 3, W = 2, R = 2. Can two clients still see inconsistent results? How?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-102",
+        "text": "What are vector clocks (version vectors), and what problem do they solve that timestamps do not?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-103",
+        "text": "What is a CRDT? Explain how a grow-only counter merges, and where CRDTs are used.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-104",
+        "text": "Why are wall-clock timestamps unsafe for ordering events across machines? What do Lamport clocks and Google's TrueTime do differently?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-105",
+        "text": "You are designing an e-commerce platform. How do you decide the consistency level for different features, and how do you explain the decision to product managers?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-106",
+        "text": "Leadership wants 'strongly consistent writes across three continents'. What will each write cost, and what would you propose?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Consensus and coordination",
+    "items": [
+      {
+        "id": "sd-107",
+        "text": "Why do distributed systems need consensus algorithms like Raft or Paxos? Where are they used?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-108",
+        "text": "Why are consensus clusters usually 3 or 5 nodes, and why not 4 or 6?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-109",
+        "text": "Walk me through how Raft elects a leader.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-110",
+        "text": "How does Raft replicate log entries and decide that an entry is committed?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-111",
+        "text": "A process holds a distributed lock with a lease, pauses for a long garbage collection, and wakes up after the lease expired. What can go wrong, and how do fencing tokens help?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-112",
+        "text": "Compare a Redis-based lock with a lock built on etcd or ZooKeeper. When is each acceptable?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-113",
+        "text": "How does two-phase commit work, and why is it called a blocking protocol?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-114",
+        "text": "What is the saga pattern? Design a saga for placing an order that reserves stock, charges payment and books delivery.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-115",
+        "text": "You run 6 instances of a service, but a nightly settlement job must run exactly once. How do you design leader election for it, and what guarantees can you really give?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Reliability and resilience",
+    "items": [
+      {
+        "id": "sd-116",
+        "text": "What do 99.9%, 99.99% and 99.999% availability mean in actual downtime?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-117",
+        "text": "What is the difference between an SLI, an SLO and an SLA?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-118",
+        "text": "Why must every network call have a timeout, and how do you choose its value?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-119",
+        "text": "In Kubernetes, what is the difference between a liveness probe and a readiness probe?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-120",
+        "text": "Your service calls three dependencies in sequence, each 99.9% available. What is your best possible availability, and how does redundancy change it?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-121",
+        "text": "What is an error budget, and how does it decide whether a team can ship new features?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-122",
+        "text": "Why should retries use exponential backoff with jitter? Show what happens without jitter.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-123",
+        "text": "Explain how a circuit breaker works, including its three states.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-124",
+        "text": "What is the bulkhead pattern? Give an example where it prevents a total outage.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-125",
+        "text": "Each layer of a five-service call chain retries failed calls up to 3 times. What happens when the deepest service is overloaded?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-126",
+        "text": "What is load shedding, and why can it keep more users happy during overload than trying to serve everyone?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-127",
+        "text": "How do you design graceful degradation for an e-commerce product page when some dependencies fail?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-128",
+        "text": "How do metrics, logs and traces differ, and what are the RED and USE methods?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-129",
+        "text": "Many of our outages started with a configuration change. Design how config changes reach 50,000 servers safely.",
+        "level": "staff"
+      },
+      {
+        "id": "sd-130",
+        "text": "Leadership asks: 'Can we survive the loss of an entire cloud region?' How do you answer, and what are the options?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-131",
+        "text": "How do you run a blameless postmortem, and how do you choose follow-up actions that actually reduce risk?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Low-level design",
+    "items": [
+      {
+        "id": "sd-132",
+        "text": "Design the classes for a parking lot system.",
+        "level": "junior"
+      },
+      {
+        "id": "sd-133",
+        "text": "Model an elevator's states and the events that move it between them.",
+        "level": "junior"
+      },
+      {
+        "id": "sd-134",
+        "text": "Implement an LRU cache with O(1) get and put.",
+        "level": "junior"
+      },
+      {
+        "id": "sd-135",
+        "text": "Two cars arrive at two entry gates at the same moment and the system assigns both to the same last free spot. How do you prevent double assignment?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-136",
+        "text": "How should an elevator decide which floor to serve next? Compare first-come-first-served with the LOOK algorithm.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-137",
+        "text": "Your LRU cache is used by 64 threads and a single lock has become a bottleneck. How do you make it fast and still correct?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-138",
+        "text": "Design an in-memory key-value store with SET, GET, DELETE, COUNT(value) and nested transactions using BEGIN, ROLLBACK and COMMIT.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-139",
+        "text": "Design the data model and core classes for a Splitwise-like expense sharing app.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-140",
+        "text": "In the Splitwise app, how do you 'simplify debts' so a group needs fewer payments? Write the algorithm.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-141",
+        "text": "Design the core classes for a movie ticket booking system like BookMyShow.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-142",
+        "text": "Two users try to book seat F12 for the same show at the same moment. How do you guarantee only one succeeds, and release the seat if payment never happens?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-143",
+        "text": "Draw the booking state machine for a ticketing system, including payment timeouts and cancellations.",
+        "level": "senior"
+      }
+    ]
+  },
+  {
+    "title": "Classic system design problems",
+    "items": [
+      {
+        "id": "sd-144",
+        "text": "We have 45 minutes to design a ride-sharing app. Before you draw anything, tell me what you will clarify and how you will spend the time.",
+        "level": "junior"
+      },
+      {
+        "id": "sd-145",
+        "text": "Design a URL shortener like bit.ly. What are the requirements and the API, what happens when a link is created and when it is clicked, and should the redirect be a 301 or a 302?",
+        "level": "junior"
+      },
+      {
+        "id": "sd-146",
+        "text": "For a URL shortener, compare three ways to make short codes: a counter encoded in base62, a hash of the URL, and a random code. How many characters do you need?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-147",
+        "text": "Design one-to-one chat like WhatsApp. How does a message get from the sender's phone to the receiver's phone, including when the receiver is offline?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-148",
+        "text": "In a chat app, how do you keep messages in order within a conversation, show sent, delivered and read receipts, and keep a user's phone and laptop in sync?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-149",
+        "text": "Design the news feed for a social app. Would you use fan-out on write or fan-out on read?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-150",
+        "text": "Design a notification system that sends push, SMS and email for many product teams. How do you handle priorities, templates and user preferences?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-151",
+        "text": "Design the core of a ride-hailing app like Uber. How do you ingest driver locations, and how do you match a rider with a nearby driver?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-152",
+        "text": "Design a payment system for an e-commerce checkout. How do you use idempotency keys, a double-entry ledger, and a payment service provider (PSP)?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-153",
+        "text": "Design product search for an e-commerce site. Cover the index, sharding and replicas, the query path, and how results stay fresh.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-154",
+        "text": "Design search autocomplete (typeahead). How do you return the top suggestions for each prefix within the latency budget?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-155",
+        "text": "Design video upload and streaming for a platform like YouTube. Cover the upload, the transcoding pipeline, the bitrate ladder and the CDN.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-156",
+        "text": "Design a metrics monitoring system like Prometheus. Would you pull or push metrics, how do you store time series, and why does label cardinality matter?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-157",
+        "text": "Your feed uses fan-out on write, but celebrity posts overload it. How does a hybrid design work, how big is the feed cache, and where does ranking happen?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-158",
+        "text": "How do you make sure a notification system never sends duplicates, respects quiet hours, fails over between SMS providers, and retries without spamming users?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-159",
+        "text": "For finding nearby drivers, compare geohash, quadtrees and Uber's H3. How do you handle a hot cell, such as an airport with hundreds of waiting drivers?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-160",
+        "text": "Your call to the payment provider times out. Did the customer pay? How do you design the payment state machine and reconciliation so no money is lost or charged twice?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-161",
+        "text": "Design an internal distributed cache service that many teams share. How do you handle partitioning, replication, failover and routing requests to the right node?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-162",
+        "text": "Design a Dynamo-style key-value store. Explain how it partitions data, replicates it, uses hinted handoff, and repairs drift with anti-entropy.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-163",
+        "text": "Design a web crawler that fetches 1 billion pages a month. How do you build the URL frontier, stay polite to websites, and avoid duplicates?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-164",
+        "text": "Design a Dropbox-style file sync service. How do chunking, content hashes and deduplication work, and how do you handle conflicting edits?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-165",
+        "text": "Design real-time trending hashtags: show the top 10 hashtags of the last hour, updated every minute, at a very high event rate.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-166",
+        "text": "Design a feature flag system that 300 services use to turn features on per user, per region or by percentage.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-167",
+        "text": "As the staff engineer for a video platform, estimate the storage and delivery cost of the bitrate ladder, and decide whether every video should be encoded the same way.",
+        "level": "staff"
+      },
+      {
+        "id": "sd-168",
+        "text": "Size a key-value cluster that stores 1 PB of data and serves 10 million operations per second. What limits it first?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-169",
+        "text": "Design a logging pipeline for 1 million log lines per second. How do you collect, buffer, index and store the logs, and what does it cost?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-170",
+        "text": "Design collaborative editing like Google Docs. Would you use operational transformation or CRDTs, how does the server order edits, and how do you handle presence and history?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Indian product design problems",
+    "items": [
+      {
+        "id": "sd-171",
+        "text": "Walk me through a UPI person-to-person payment. What do the payer's app, the PSP, the NPCI switch and the two banks each do?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-172",
+        "text": "Tatkal booking on IRCTC opens at 10:00 for AC classes, and hundreds of thousands of people press the button in the same second. Why does such a system struggle, and how would you design a waiting room in front of it?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-173",
+        "text": "Design the order flow for a food delivery app like Zomato or Swiggy, from 'Place order' to 'Delivered'.",
+        "level": "mid"
+      },
+      {
+        "id": "sd-174",
+        "text": "Why is a live cricket stream often 20 or more seconds behind TV, and how do shorter segments and Low-Latency HLS reduce that delay? What do you give up?",
+        "level": "mid"
+      },
+      {
+        "id": "sd-175",
+        "text": "A user says: 'UPI money was debited from my account, but my friend never received it.' How should the payer's PSP backend handle this payment, from the timeout to the final credit or reversal?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-176",
+        "text": "Design the seat inventory for Indian Railways-style bookings, where one berth can be sold for different parts of the route and berths are split into quotas such as General and Tatkal. How do you prevent overselling when thousands book the same train at once?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-177",
+        "text": "How would you assign delivery partners to food orders, when should two orders go to one partner, and what goes into the delivery ETA?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-178",
+        "text": "Design 10-minute grocery delivery like Blinkit or Zepto. How do you pick the dark store for an address, keep store stock accurate, and get an order out of the door in about 2 minutes?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-179",
+        "text": "Design live streaming for a cricket match watched by tens of millions of people at the same time. How do the CDN, adaptive bitrate, origin shield and pre-warming fit together?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-180",
+        "text": "A shopping app will sell 1,000 units of a phone at a big discount at midnight, and about 2 million users will try to buy. Design the reservation, the queue and the payment window so nothing is oversold.",
+        "level": "senior"
+      },
+      {
+        "id": "sd-181",
+        "text": "You run the backend of a large UPI app and Diwali is coming. How do you size it for the festival peak, what do you do about banks that cannot keep up, and how do you degrade?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-182",
+        "text": "Tatkal tickets keep going to bots and touts. As the staff engineer, how would you make Tatkal booking fairer, and how would you prove that it is fairer?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-183",
+        "text": "During a big cricket match, the video holds up but interactive features (live score, chat, polls, ads shown at the end of each over) keep failing at the same moments. How do you design and prepare for these spikes?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-184",
+        "text": "Your e-commerce platform expects more than 10 times its normal peak during a festival sale such as Flipkart's Big Billion Days. You have eight weeks. How do you prepare the whole platform?",
+        "level": "staff"
+      }
+    ]
+  },
+  {
+    "title": "Senior and staff trade-offs",
+    "items": [
+      {
+        "id": "sd-185",
+        "text": "You join a 15-engineer startup that is planning to split its product into 12 microservices. What would you recommend?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-186",
+        "text": "A team wants to add Kafka between two services 'to decouple them'. When would you say no?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-187",
+        "text": "Your team needs product search. Should you build it on open-source Elasticsearch or OpenSearch yourselves, or buy a hosted search service? How do you decide?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-188",
+        "text": "Many services consume your OrderPlaced event. How do you change its schema without breaking any of them?",
+        "level": "senior"
+      },
+      {
+        "id": "sd-189",
+        "text": "You must move a 600-million-row orders table from MySQL to DynamoDB, where data is modeled around access patterns instead of joins. How do you migrate with no downtime and prove the new model answers every query?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-190",
+        "text": "What is a cell-based architecture, and when would you move a large service to it?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-191",
+        "text": "Your product's traffic is expected to grow 10x in two years. Leadership asks whether the system should be built for 100x. What do you say?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-192",
+        "text": "Finance asks you to cut the cloud bill by 30% this year without hurting reliability. How do you approach it?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-193",
+        "text": "You are designing a payments product in India for a global company. How do the Reserve Bank of India's (RBI's) payment data storage rule and the DPDP Act shape the architecture?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-194",
+        "text": "Your checkout depends on a bank's payment API that you do not control and that fails a few times a month. How do you design around it?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-195",
+        "text": "You are the senior reviewer in a design review for a new service. What do you look for, and how does the review end?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-196",
+        "text": "Your company wants to switch off a 12-year-old billing system. How do you decommission it safely?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-197",
+        "text": "You lead a platform team building a 'paved road' for 40 product teams. How do you get teams to adopt it without forcing them?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-198",
+        "text": "Engineers say technical debt is slowing everything down, and product leaders keep saying there is no time to fix it. How do you handle this?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-199",
+        "text": "The p99 latency of checkout rose 40% over two weeks, and no team says it deployed anything related. How do you investigate?",
+        "level": "staff"
+      },
+      {
+        "id": "sd-200",
+        "text": "The accounts team and the orders team both want to own 'customer' data, and every change now needs both teams. How do you settle the service boundaries?",
+        "level": "staff"
+      }
+    ]
+  }
+]
