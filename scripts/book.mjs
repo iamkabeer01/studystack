@@ -4,6 +4,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {catalog} from '../catalog.mjs';
+import {picture} from './book-guides.mjs';
 
 const browser = [process.env.CHROME_PATH,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -13,6 +14,8 @@ const browser = [process.env.CHROME_PATH,
 if(!browser) throw Error('Set CHROME_PATH to a local Chromium, Chrome or Edge executable to print the course.');
 const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const list = values => `<ul>${values.map(v=>`<li>${escape(v)}</li>`).join('')}</ul>`;
+const guide = q => `<ol class="guidePanels">${q.points.map(([title,detail],i)=>
+  `<li><h3>${escape(title)}</h3>${picture(q.pictures[i])}<p>${escape(detail)}.</p></li>`).join('')}</ol>`;
 const pad = n => String(n).padStart(2,'0');
 for(const course of catalog) {
   const lessons = JSON.parse(fs.readFileSync(`.book/${course.slug}.json`,'utf8'));
@@ -32,7 +35,7 @@ for(const course of catalog) {
         <figcaption>${escape(q.figure.alt)}</figcaption>
         <h2>How it works</h2>
         <p>${escape(q.intro)}</p>
-        <ul>${q.points.map(([a,b])=>`<li><b>${escape(a)}:</b> ${escape(b)}.</li>`).join('')}</ul>
+        ${guide(q)}
         <p>${escape(q.body)}</p><p>${escape(q.extra)}</p><p>${escape(q.decision)}</p>
         <div class="bottom">
           <div><h2>What the interviewer listens for</h2><p>${escape(q.why)}</p>${list(q.signals)}
