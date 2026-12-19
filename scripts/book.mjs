@@ -26,15 +26,16 @@ for(const course of catalog) {
       <article>
         <label>Question ${q.number} &nbsp; / &nbsp; ${q.level}</label>
         <h1>${escape(q.text)}</h1>
-        <p><b>Why it is asked.</b> ${escape(q.why)}</p>
+        <p><b>In simple terms.</b> ${escape(q.simple)}</p>
+        <div class="spoken"><h2>Interview-ready answer</h2><p>${escape(q.interview)}</p></div>
         <img class="figure" alt="${escape(q.figure.alt)}" src="../public/${course.slug}/figures/${q.id}.svg"/>
         <figcaption>${escape(q.figure.alt)}</figcaption>
-        <h2>The answer</h2>
+        <h2>How it works</h2>
         <p>${escape(q.intro)}</p>
         <ul>${q.points.map(([a,b])=>`<li><b>${escape(a)}:</b> ${escape(b)}.</li>`).join('')}</ul>
         <p>${escape(q.body)}</p><p>${escape(q.extra)}</p><p>${escape(q.decision)}</p>
         <div class="bottom">
-          <div><h2>What the interviewer listens for</h2>${list(q.signals)}
+          <div><h2>What the interviewer listens for</h2><p>${escape(q.why)}</p>${list(q.signals)}
             <h2>Common mistakes</h2>${list(q.mistakes)}</div>
           <div><h2>Follow-ups the interviewer may ask</h2>
           ${q.followups.map(f=>`<p><a href="#${f.id}">Q${f.number}. ${escape(f.text)}</a><br><b>Hint:</b> ${escape(f.hint)}</p>`).join('')}</div>
@@ -52,15 +53,16 @@ for(const course of catalog) {
       <footer>StudyStack<span>Choose a chapter to begin</span></footer>
     </section>${pages}
     <script>
-      window.addEventListener('load',async()=>{
-        await document.fonts.ready;
+      function fitSheets(){
         const articles = Array.from(document.querySelectorAll('article'));
         for(let size=16;size>=11;size-=0.25){
-          const tooTall=articles.filter(a=>a.offsetHeight>1158);
+          const tooTall=articles.filter(a=>a.offsetHeight>1308);
           if(!tooTall.length) break;
           for(const a of tooTall) a.style.fontSize=size+'px';
         }
-      });
+      }
+      window.addEventListener('load',()=>document.fonts.ready.then(fitSheets));
+      window.addEventListener('beforeprint',fitSheets);
     </script></body></html>`;
   const source = path.resolve(`.book/${course.slug}.html`);
   const pdf = path.resolve(`.book/${course.pdf}`);
@@ -69,7 +71,7 @@ for(const course of catalog) {
   const profile=fs.mkdtempSync(path.resolve('.book/print-'));
   try {
     execFileSync(browser,['--headless','--disable-extensions','--disable-background-networking','--no-first-run',
-      '--no-pdf-header-footer',`--user-data-dir=${profile}`,`--print-to-pdf=${pdf}`,pathToFileURL(source).href],{timeout:120000});
+      '--virtual-time-budget=4000','--no-pdf-header-footer',`--user-data-dir=${profile}`,`--print-to-pdf=${pdf}`,pathToFileURL(source).href],{timeout:120000});
     const bytes=fs.readFileSync(pdf);
     const count=bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length;
     if(count!==lessons.length+1) throw Error(`Unexpected page count: ${count}`);

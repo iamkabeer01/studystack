@@ -29,6 +29,8 @@ npm test
 
 ## Course data
 
+`content/practice/<slug>.psv` holds `number|plain-language explanation|spoken interview answer`. Its matching `.scenes` file lists the number, layout (`steps` for a sequence or `map` for a comparison) and three drawing names from `components/Picture.js` in the order of the lesson points. The HTML walkthrough supports pause, play and reduced motion. The printable edition includes both answers, the static SVG and the three captions.
+
 `content/questions.json` supplies the 15 ordered chapters, question IDs, wording and difficulty. The top-level `.txt` files contain `number thesis related1 related2|headline|label:detail|label:detail|label:detail|explanation|mistake;mistake`. A zero thesis selects an independently written introduction. `content/notes/` supplies interview intent and examples, `content/decisions/` the final trade-off and `content/signals.psv` four listening points. Figures are compiled in `scripts/diagrams.mjs`.
 
 `content/ai/questions.json` supplies the 14 AI Engineering chapters. Each numbered `.psv` file uses `number related1 related2 type|headline|why|intro|label:detail|label:detail|label:detail|example|explanation|decision|checks|mistakes`. Separate the four checks and two mistakes with semicolons within their fields. `application.txt` holds the closing examples by number. `scripts/ai-course.mjs` and `scripts/ai-diagrams.mjs` produce the lessons and figures.

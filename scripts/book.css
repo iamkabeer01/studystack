@@ -1,9 +1,9 @@
 /* A cover and one printable study sheet per question. */
-@page{size:840px 1300px;margin:0}
+@page{size:840px 1450px;margin:0}
 @font-face{font-family:Inter;src:url(../public/inter.ttf);font-weight:100 900}
 *{box-sizing:border-box;print-color-adjust:exact}
 body{margin:0;font:16.25px/1.43 Inter,Arial,sans-serif;color:#2b2733}
-section{position:relative;width:840px;height:1299px;padding:32px 46px;break-before:page}
+section{position:relative;width:840px;height:1449px;padding:32px 46px;break-before:page}
 header,footer,nav a{display:flex;justify-content:space-between;align-items:center}
 header,footer{font-size:13px;font-weight:600;color:#665f72}
 header{border-bottom:1px solid #ded8eb;padding-bottom:13px;margin-bottom:18px}
@@ -13,6 +13,9 @@ label{font-size:.85em;text-transform:uppercase;letter-spacing:.1em;font-weight:6
 h1,h2{line-height:1.22;letter-spacing:-.03em}
 h1{font-size:1.64em;margin:.27em 0 .5em}
 h2{font-size:1.2em;margin:.75em 0 .32em}
+.spoken{background:#f5f1ff;border-left:3px solid #7754c5;padding:.6em 1em}
+.spoken h2{margin-top:0;font-size:1.08em}
+.spoken p{margin:0}
 p,ul{margin:0 0 .55em}
 ul{padding-left:1.26em}
 li{margin:.16em 0}

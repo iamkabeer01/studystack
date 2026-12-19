@@ -5,6 +5,7 @@ import {useRef} from 'react';
 import {catalog,courseInfo,courseUrl,lessonUrl} from '../../catalog.mjs';
 import {siteUrl} from '../../paths.mjs';
 import {Header,Icon,Level,Bookmark,Completion,two,useStudy} from '../../components/study';
+import MotionGuide from '../../components/MotionGuide';
 
 export function getStaticPaths(){
   return {paths:catalog.flatMap(c=>c.chapters.flatMap(ch=>ch.items.map(q=>({params:{course:c.slug,id:q.id}})))),fallback:false};
@@ -33,8 +34,15 @@ export default function Lesson({course,q,previous,next}) {
       <article>
         <div className="lessonMeta"><Level level={q.level}/>Question {q.number} of {course.total}<Bookmark study={study} q={q}/></div>
         <h1>{q.text}</h1>
-        <h2>Why it is asked</h2>
-        <p>{q.why}</p>
+        <h2>In simple terms</h2>
+        <p>{q.simple}</p>
+        <section className="spoken">
+          <h2>Interview-ready answer</h2>
+          <p>{q.interview}</p>
+        </section>
+        <MotionGuide q={q}/>
+        <h2>How it works</h2>
+        <p>{q.intro}</p>
         <figure>
           <button aria-label="Enlarge diagram" onClick={()=>zoom.current.showModal()}>
             <img src={img} width="1600" height={q.figure.height} alt={q.figure.alt}/>
@@ -46,13 +54,11 @@ export default function Lesson({course,q,previous,next}) {
           <button aria-label="Close diagram" onClick={()=>zoom.current.close()}><Icon name="x"/></button>
           <div><img src={img} alt={q.figure.alt}/></div>
         </dialog>
-        <h2>The answer</h2>
-        <p>{q.intro}</p>
-        <ul>{q.points.map(([title,detail])=><li key={title}><strong>{title}:</strong> {detail}.</li>)}</ul>
         <p>{q.body}</p><p>{q.extra}</p><p>{q.decision}</p>
         {q.code&&<details className="example"><summary>JavaScript implementation <Icon name="chevron-down"/></summary><pre><code>{q.code}</code></pre></details>}
         {q.number===193&&<p className="source">Regulatory references: <a href="https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11244">RBI storage direction</a>, <a href="https://www.rbi.org.in/commonperson/English/Scripts/FAQs.aspx?Id=2995">RBI FAQ</a> and the Digital Personal Data Protection Act, 2023, section 16.</p>}
         <h2>What the interviewer listens for</h2>
+        <p>{q.why}</p>
         <ul className="signals">{q.signals.map(s=><li key={s}><Icon name="circle-check"/>{s}</li>)}</ul>
         <h2>Follow-ups the interviewer may ask</h2>
         {q.followups.map(f=><div className="follow" key={f.id}>

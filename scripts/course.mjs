@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { illustrate } from './diagrams.mjs';
+import {practice} from './practice.mjs';
 
 const read = path => JSON.parse(fs.readFileSync(path,'utf8'));
 const chapters = read('content/questions.json');
@@ -21,6 +22,7 @@ const signals = indexed(fs.readFileSync('content/signals.psv','utf8').trim().spl
 const questions = chapters.flatMap((c,i)=>c.items.map(q=>({...q,chapter:c.title,section:i+1})));
 assert.equal(questions.length,200);
 const slug = 'system-design';
+const answers = practice(slug,questions.length);
 fs.mkdirSync(`public/${slug}/figures`, {recursive:true});
 fs.mkdirSync('.book', {recursive:true});
 
@@ -52,7 +54,7 @@ const lessons = questions.map((q,i)=>{
   const {svg,...figure} = illustrate(lesson);
   assert(!svg.includes('…'),`Clipped diagram ${number}`);
   fs.writeFileSync(`public/${slug}/figures/${q.id}.svg`,svg);
-  return {...lesson,figure};
+  return {...lesson,figure,...answers[i]};
 });
 for(const q of lessons) {
   assert.equal(q.related.length,2);

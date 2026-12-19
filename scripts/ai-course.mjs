@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {catalog} from '../catalog.mjs';
 import {illustrateAI} from './ai-diagrams.mjs';
+import {practice} from './practice.mjs';
 
 const course = catalog.find(c=>c.slug==='ai-engineering');
 const folder = 'content/ai';
@@ -10,6 +11,7 @@ const applications = fs.readFileSync(`${folder}/application.txt`,'utf8').trim().
 const rows = fs.readdirSync(folder).filter(f=>f.endsWith('.psv')).sort().flatMap(f=>
   fs.readFileSync(`${folder}/${f}`,'utf8').trim().split(/\r?\n/).map(line=>line.split('|')));
 const questions = course.chapters.flatMap((c,i)=>c.items.map(q=>({...q,chapter:c.title,section:i+1})));
+const answers = practice(course.slug,questions.length);
 assert.equal(rows.length,questions.length);
 assert.equal(applications.length,questions.length);
 const figures = `public/${course.slug}/figures`;
@@ -41,7 +43,7 @@ const lessons = questions.map((q,i)=>{
   const {svg,...figure} = illustrateAI(lesson,type);
   assert(!svg.includes('…'),`Clipped figure ${q.id}`);
   fs.writeFileSync(`${figures}/${q.id}.svg`,svg);
-  return {...lesson,figure};
+  return {...lesson,figure,...answers[i]};
 });
 for(const q of lessons) {
   q.followups = q.related.map(number=>{

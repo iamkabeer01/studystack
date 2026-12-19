@@ -4,6 +4,7 @@ import {siteUrl} from '../paths.mjs';
 import '../styles/global.css';
 import '../styles/bank.css';
 import '../styles/lesson.css';
+import '../styles/motion.css';
 import '../styles/library.css';
 
 export default function App({Component,pageProps}) {
